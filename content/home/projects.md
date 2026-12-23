@@ -27,6 +27,8 @@ content:
   filter_button:
     - name: All
       tag: '*'
+    - name: LLM Training
+      tag: LLM Training
     - name: Deep Learning
       tag: Deep Learning
     - name: Parallel Computing

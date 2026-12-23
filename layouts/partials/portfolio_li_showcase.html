@@ -4,6 +4,8 @@
   and no loading="lazy". Without a reserved box, the Isotope layout engine
   measured the project cards before their images rendered and positioned the
   next card on top of them (overlapping images in the Projects section).
+  High-density screens also get an 800px version, so that small text in paper
+  figures stays sharp.
 */}}
 
 {{ $item := .item }}
@@ -60,8 +62,12 @@
       {{ $resource := ($item.Resources.ByType "image").GetMatch "*featured*" }}
       {{ with $resource }}
       {{ $image := .Resize "540x" }}
+      {{ $srcset := "" }}
+      {{ if ge .Width 800 }}
+        {{ $srcset = printf "%s 540w, %s 800w" $image.RelPermalink (.Resize "800x").RelPermalink }}
+      {{ end }}
       {{if $do_link}}<a href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{end}}
-        <img src="{{ $image.RelPermalink }}" alt="{{ $item.Title }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
+        <img src="{{ $image.RelPermalink }}" {{ with $srcset }}srcset="{{ . }}" sizes="(min-width: 768px) 400px, 100vw" {{ end }}alt="{{ $item.Title }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
       {{if $do_link}}</a>{{end}}
       {{end}}
     </div>
